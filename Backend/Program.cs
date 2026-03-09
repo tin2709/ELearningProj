@@ -31,5 +31,7 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=VocabularySets}/{action=Index}/{id?}");
+    
+app.MapFallbackToFile("index.html"); 
 
 app.Run();

@@ -1,20 +1,20 @@
-// app/words/create/page.tsx
+// frontend/src/app/words/create/page.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, Suspense } from 'react'; // Thêm Suspense ở đây
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createWord } from '@/api/services';
 import { Word } from '@/types';
 import WordForm from '@/components/WordForm';
-import { Container } from '@mui/material';
+import { Container, Box, CircularProgress } from '@mui/material';
 
-export default function CreateWordPage() {
+// 1. Tạo một component con chứa logic chính
+function CreateWordContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const searchParams = useSearchParams(); // Hook này gây lỗi nếu không có Suspense
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Lấy vocabularySetId từ query parameter nếu có (khi click "Thêm Từ Mới" từ trang chi tiết set)
   const preselectedVocabularySetId = searchParams.get('vocabularySetId');
   const initialVocabularySetId = preselectedVocabularySetId ? parseInt(preselectedVocabularySetId, 10) : undefined;
 
@@ -23,7 +23,6 @@ export default function CreateWordPage() {
     setError(null);
     try {
       await createWord(data);
-      // Chuyển hướng về trang chi tiết bộ từ vựng sau khi thêm từ
       router.push(`/vocabulary-sets/${data.vocabularySetId}`);
     } catch (err) {
       setError('Không thể tạo từ vựng. Vui lòng thử lại.');
@@ -46,5 +45,19 @@ export default function CreateWordPage() {
         preselectedVocabularySetId={initialVocabularySetId}
       />
     </Container>
+  );
+}
+
+// 2. Component chính export ra ngoài
+export default function CreateWordPage() {
+  return (
+    // Bao bọc bằng Suspense để Next.js chấp nhận build tĩnh
+    <Suspense fallback={
+      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
+        <CircularProgress />
+      </Box>
+    }>
+      <CreateWordContent />
+    </Suspense>
   );
 }

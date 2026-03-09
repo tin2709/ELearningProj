@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Flearn\u002F[[...id]]","\u002Fvocabulary-sets\u002F[[...id]]","\u002Fvocabulary-sets\u002Fedit\u002F[[...id]]","\u002Fwords\u002Fedit\u002F[[...id]]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
